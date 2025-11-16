@@ -1,0 +1,27 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Delete Post - Blogger{% endblock %}
+
+{% block content %}
+  <section class="detail-wrapper">
+    <article class="post-detail-card">
+      <h1 class="post-detail-title">Delete Post</h1>
+      <p class="page-subtitle">
+        Are you sure you want to delete this post?
+      </p>
+
+      <div class="post-detail-preview">
+        <h2 class="post-title">{{ posts.title }}</h2>
+        <p class="post-content">
+          {{ posts.content|truncatechars:180 }}
+        </p>
+      </div>
+
+      <form method="post" class="form-actions" style="margin-top: 1.2rem;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a href="{% url 'main:post_detail' posts.id %}" class="btn btn-ghost">Cancel</a>
+      </form>
+    </article>
+  </section>
+{% endblock %}

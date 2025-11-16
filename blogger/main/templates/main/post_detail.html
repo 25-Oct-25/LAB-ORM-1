@@ -1,0 +1,36 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ posts.title }} - Blogger{% endblock %}
+
+{% block content %}
+  <section class="detail-wrapper">
+    <a href="{% url 'main:home' %}" class="back-link">← Back to Home</a>
+
+    <article class="post-detail-card">
+      {% if posts.img %}
+        <img src="{{ posts.img.url }}" alt="{{ posts.title }}" class="post-detail-image">
+      {% endif %}
+
+      <div class="post-detail-meta">
+        <span class="post-detail-date">
+          {{ posts.published|date:"M d, Y - H:i" }}
+        </span>
+        {% if not posts.is_published %}
+          <span class="post-badge post-badge-draft">Draft</span>
+        {% endif %}
+      </div>
+
+      <h1 class="post-detail-title">{{ posts.title }}</h1>
+      <div class="form-actions" style="margin-top: 0.75rem;">
+      <a href="{% url 'main:update_post' posts.id %}" class="btn btn-ghost">Edit Post</a>
+      <a href="{% url 'main:delete_post' posts.id %}" class="btn btn-danger">Delete</a>
+</div>
+
+
+
+      <div class="post-detail-content">
+        <p>{{ posts.content|linebreaks }}</p>
+      </div>
+    </article>
+  </section>
+{% endblock %}
