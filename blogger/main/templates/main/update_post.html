@@ -1,0 +1,69 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Update Post - Blogger{% endblock %}
+
+{% block content %}
+  <section class="form-wrapper">
+    <h1 class="page-title">Update Post</h1>
+    <p class="page-subtitle">Edit the post content and save your changes.</p>
+
+    <form method="post" class="post-form" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          value="{{ posts.title }}"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="content">Content</label>
+        <textarea
+          id="content"
+          name="content"
+          rows="6"
+          required
+        >{{ posts.content }}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Current Image</label>
+        {% if posts.img %}
+          <img src="{{ posts.img.url }}" alt="{{ posts.title }}" class="post-image">
+        {% else %}
+          <p>No image uploaded for this post.</p>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="img">Change Image (optional)</label>
+        <div class="file-input-wrapper">
+          <input
+            type="file"
+            id="img"
+            name="img"
+            class="file-input"
+            accept="image/*"
+          >
+        </div>
+      </div>
+
+      <div class="form-group-inline">
+        <label class="checkbox-label">
+          <input type="checkbox" name="is_published" {% if posts.is_published %}checked{% endif %}>
+          <span>Published</span>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="{% url 'main:post_detail' posts.id %}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}
