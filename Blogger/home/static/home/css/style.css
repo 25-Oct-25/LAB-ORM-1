@@ -1,0 +1,459 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: url("../images/vv.jpg") no-repeat center center fixed;
+    background-size: cover; 
+    background-repeat: no-repeat;
+    background-position: center;
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* شريط التنقل / الهيدر */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.13); 
+    backdrop-filter: blur(5px);          /* تأثير الزجاج */
+    padding: 15px 0;
+    z-index: 1000;
+}
+
+
+.nav-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.nav-brand {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #e1d3b7;
+    font-size: 24px;
+    font-weight: 800;
+    transition: transform 0.3s;
+}
+
+.brand-icon {
+    display: none;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 140px;
+    align-items: center;
+}
+
+.main-content {
+    padding-top: 100px;
+}
+
+.nav-link {
+    color: #e1d3b7;
+    padding: 0.1rem 0.7rem;
+    border-radius: 20px;
+    font-weight: 700;
+    transition: all 0.3s;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    background: #5b6b59;
+    transform: translateY(-1px);
+}
+
+
+/* قسم  (Hero)  */
+.hero-section {
+    background: #fff6e184;
+    background-size: cover;
+    height: 500px;
+    max-width: 1200px;
+    border-radius: 40px;
+    margin: 6rem auto 4rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 2;
+    padding: 40px;
+}
+
+/* العنوان الكبير */
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    margin-bottom: 1.6rem;
+            color: #4f4337;;
+    text-shadow: 
+        0 0 5px #ffbf66,   /* توهج داخلي */
+        0 0 40px z#ffc465;   /* توهج أوسع */
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+/* العنوان الفرعي */
+.hero-subtitle {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+    color: #ffeec8;
+    text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.92);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* النص الإضافي */
+.hero-subtext {
+    
+    font-size: 2rem;
+    margin-bottom: 2.5rem;
+    color: #4f453a;
+    max-width: 700;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+/* زر  */
+.hero-btn {
+    display: inline-block;
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #6b5b95, #5a4d80);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(107, 91, 149, 0.4);
+    border: none;
+    cursor: pointer;
+}
+
+.hero-btn:hover {
+    background: linear-gradient(135deg, #5a4d80, #4a3d70);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(107, 91, 149, 0.5);
+}
+
+.hero-btn:active {
+    transform: translateY(-1px) scale(1.03);
+}
+
+/* الأزرار */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    margin-bottom: 2rem; 
+}
+
+.btn{
+    background: #5b6b59; 
+    color: white;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+     background: #ffffff; 
+    color: #5b6b59;
+}
+.read-more {
+    color: #7c8662;     
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.read-more:hover {
+    color: #b5a350;   
+}
+
+/* المنشورات */
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.post-card {
+    background: #fff6e1dd;
+    border-radius: 15px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+}
+
+.post-title {
+    font-size: 1.5rem;
+    font-weight: 750;
+    margin-bottom: 0.5rem;
+    color: #5b6b59; 
+}
+
+.post-meta {
+    font-size: 0.85rem;
+    color: #545454;
+    margin-bottom: 0.8rem;
+}
+
+.post-content {
+    color: #262626;
+    line-height: 1.6;
+}
+.section-title {
+    font-size: 1.7rem;
+font-weight: 700;
+    color: #fff1cc; 
+    text-shadow: 
+        0 0 5px #efbc47,   
+
+        0 0 40px #ffeb65;  
+}
+
+.section-title i {
+    color: #ea9883; /* لون أيقونة النار */
+        text-shadow: 
+        0 0 5px #e07c58,   
+
+        0 0 40px #ffa865;
+    font-size: 1.4rem;
+}
+
+
+
+
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+}
+
+.social-links a {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #5a4d80;
+    color: white;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.social-links a:hover {
+    transform: scale(1.1);
+}
+
+/* النماذج */
+.form-container {
+    max-width: 650px;
+    margin: 2rem auto;
+    padding: 1.8rem;
+    background: #fff6e184;
+    border-radius: 15px;
+}
+
+.form-header h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+        color: #7e6d52; 
+    text-shadow: 
+        0 0 5px #f0bf4b,   
+
+        0 0 40px #ffeb65;
+}
+
+.form-group label {
+    font-weight: 700;
+            color: #7e6d52; 
+    text-shadow: 
+        0 0 5px #f0bf4b,   
+
+        0 0 40px #ffeb65;  
+
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid #566955d5;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.form-input:focus, .form-textarea:focus {
+    outline: none;
+    border-color: #6d7564;
+}
+
+
+
+
+
+
+/*  Posts Grid  */
+.posts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.page-header h1 {
+    font-size: 40px;
+    color: #fff1cc;
+    text-shadow: 
+        0 0 5px #efbc47,   
+
+        0 0 40px #ffeb65;  
+}
+
+
+/*  Post Card  */
+.post-item {
+    background: #fff6e1dd;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.post-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    background: #f3e6c8;
+}
+
+.post-item-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #5b6b59;
+    margin-bottom: 0.5rem;
+}
+
+.post-item-meta {
+    font-size: 0.85rem;
+    color: #545454;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+}
+
+.post-item-content {
+    color: #262626;
+    line-height: 1.6;
+}
+
+.empty-state {
+    text-align: center;
+    margin: 5rem 0;
+    color: #5b6b59;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.empty-state p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+/*  Footer  */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1; /* يوسع المحتوى لتغطية الصفحة كاملة */
+}
+
+
+/*  Responsive  */
+@media (max-width: 768px) {
+    .posts-list {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+/* الفوتر */
+.footer {
+    background: rgba(248, 227, 188, 0.084); /* شفافية خفيفة */
+    color: white;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+    backdrop-filter: blur(10px);          /* تأثير الزجاج */
+    -webkit-backdrop-filter: blur(10px);  /* دعم Safari */
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* خط خفيف للفوتر */
+}
+
+
