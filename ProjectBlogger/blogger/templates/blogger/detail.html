@@ -1,0 +1,96 @@
+{% extends "blogger/base.html" %}
+{% block title %}Post details{% endblock %}
+
+{% block content %}
+<section class="wrap">
+
+    <div class="head">
+        <h2 class="head-title">{{ post.title }}</h2>
+        <p class="head-sub">
+            <span class="material-symbols-rounded time-icon">schedule</span>
+            {{ post.published_at|date:"M d, Y · H:i" }}
+            {% if post.publisher %}
+            · {{ post.publisher }}
+            {% endif %}
+        </p>
+    </div>
+
+    <article class="form">
+        {% if post.post_image %}
+        <div class="detail-image">
+            <img src="{{ post.post_image.url }}" alt="{{ post.title }}">
+        </div>
+        {% endif %}
+
+        <p class="detail-text">
+            {{ post.content|linebreaksbr }}
+        </p>
+
+        <div class="detail-actions">
+            <a href="{% url 'blogger:edit' post.id %}" class="btn-soft">
+                <span class="material-symbols-rounded">edit</span>
+                Edit
+            </a>
+
+            <button type="button" class="btn-main danger-btn" id="openDelete">
+                <span class="material-symbols-rounded">delete</span>
+                Delete
+            </button>
+
+            <a href="{% url 'blogger:home' %}" class="btn-soft">
+                <span class="material-symbols-rounded">arrow_back</span>
+                Back
+            </a>
+        </div>
+    </article>
+
+    <div class="overlay" id="deleteOverlay">
+        <div class="dialog">
+            <div class="dialog-head">
+                <h3 class="dialog-title">Delete post</h3>
+                <button type="button" class="dialog-close" id="closeDelete">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+            <p class="dialog-text">
+                Are you sure you want to delete "{{ post.title }}"?
+            </p>
+            <div class="dialog-actions">
+                <button type="button" class="btn-soft" id="cancelDelete">Close</button>
+                <form method="post" action="{% url 'blogger:delete' post.id %}">
+                    {% csrf_token %}
+                    <button class="btn-main danger-btn">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var openButton = document.getElementById("openDelete");
+        var overlay = document.getElementById("deleteOverlay");
+        var closeButton = document.getElementById("closeDelete");
+        var cancelButton = document.getElementById("cancelDelete");
+
+        function showOverlay() {
+            overlay.classList.add("overlay-show");
+        }
+
+        function hideOverlay() {
+            overlay.classList.remove("overlay-show");
+        }
+
+        if (openButton) {
+            openButton.addEventListener("click", showOverlay);
+        }
+        if (closeButton) {
+            closeButton.addEventListener("click", hideOverlay);
+        }
+        if (cancelButton) {
+            cancelButton.addEventListener("click", hideOverlay);
+        }
+    });
+</script>
+{% endblock %}
